@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhammad Sufyan Malik | Portfolio</title>
+<meta name="description" content="A passionate ML Engineer building production data pipelines, computer-vision systems and LLM agents." />
+<!-- LinkedIn / Social sharing -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Muhammad Sufyan Malik — ML Engineer" />
+<meta property="og:description" content="Building production-grade CV systems, LLM agents, and real-time data pipelines. From raw ingestion to deployment and monitoring." />
+<meta property="og:url" content="https://sufyanbinimran.github.io" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Muhammad Sufyan Malik — ML Engineer" />
+<meta name="twitter:description" content="Building production-grade CV systems, LLM agents, and real-time data pipelines." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Grand+Hotel&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<style>
+/* ================= developerFolio-style tokens ================= */
+:root{
+  --button:#55198b;
+  --button-hover:#8c43ce;
+  --purple-bright:#a855f7;
+  --topbar-shadow:rgba(0,0,0,.08);
+  --ease:cubic-bezier(.25,.8,.3,1);
+}
+[data-theme="light"]{
+  --bg:#ffffff;
+  --bg-alt:#f9f7fd;
+  --card:#ffffff;
+  --text:#000000;
+  --subtitle:#868e96;
+  --card-shadow:rgba(0,0,0,.1) 0 4px 10px;
+  --card-shadow-hover:rgba(0,0,0,.2) 0 14px 30px;
+  --border:#e8e8e8;
+  --band:#f3eefb;
+}
+[data-theme="dark"]{
+  --bg:#171c28;
+  --bg-alt:#131722;
+  --card:#1d2438;
+  --text:#ffffff;
+  --subtitle:#7f8daa;
+  --card-shadow:rgba(0,0,0,.4) 0 4px 12px;
+  --card-shadow-hover:rgba(0,0,0,.6) 0 16px 34px;
+  --border:#2a3350;
+  --band:#222b45;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Montserrat",sans-serif;
+  background:var(--bg);color:var(--text);
+  font-size:16px;line-height:1.6;overflow-x:hidden;
+  transition:background .4s var(--ease),color .4s var(--ease);
+}
+a{text-decoration:none;color:inherit}
+img,svg{max-width:100%}
+.container{max-width:1180px;margin:0 auto;padding:0 26px}
+::selection{background:var(--button);color:#fff}
+:focus-visible{outline:3px solid var(--button-hover);outline-offset:3px}
+
+/* ================= splash ================= */
+#splash{
+  position:fixed;inset:0;background:var(--bg);z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .5s var(--ease),visibility .5s;
+}
+#splash.done{opacity:0;visibility:hidden}
+#splash .logo{font-family:"Grand Hotel",cursive;font-size:46px}
+#splash .logo i{color:var(--button-hover);font-style:normal;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ================= navbar (headroom) ================= */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  background:var(--bg);box-shadow:0 1px 6px var(--topbar-shadow);
+  transform:translateY(0);
+  transition:transform .35s var(--ease),background .4s var(--ease);
+}
+nav.hidden{transform:translateY(-110%)}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:14px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{font-family:"Grand Hotel",cursive;font-size:30px;line-height:1}
+.brand span{color:var(--button-hover)}
+.menu{display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:500}
+.menu a{position:relative;padding:6px 2px;transition:color .25s}
+.menu a:hover{color:var(--button-hover)}
+.menu .emoji-toggle{
+  width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--band);font-size:19px;display:flex;align-items:center;justify-content:center;
+  transition:transform .3s var(--ease),background .4s;
+}
+.menu .emoji-toggle:hover{transform:scale(1.1) rotate(12deg)}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer}
+@media(max-width:840px){
+  .menu{
+    position:fixed;top:64px;right:0;background:var(--bg);flex-direction:column;
+    width:230px;padding:24px;box-shadow:-6px 10px 24px var(--topbar-shadow);
+    transform:translateX(110%);transition:transform .35s var(--ease);align-items:flex-start;
+  }
+  .menu.open{transform:translateX(0)}
+  .hamburger{display:block}
+}
+
+/* ================= shared ================= */
+section{padding:84px 0}
+.fade{opacity:0;transform:translateY(34px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.fade.d1{transition-delay:.12s}.fade.d2{transition-delay:.24s}
+h2.sec-title{font-size:clamp(30px,4.4vw,44px);font-weight:700;line-height:1.15}
+p.sec-sub{color:var(--subtitle);font-size:17px;margin-top:10px}
+.btn{
+  display:inline-block;background:var(--button);color:#fff;font-weight:600;font-size:14.5px;
+  padding:13px 26px;border-radius:6px;border:1px solid var(--button);cursor:pointer;
+  transition:background .3s,transform .3s var(--ease),box-shadow .3s;
+}
+.btn:hover{background:var(--button-hover);border-color:var(--button-hover);transform:translateY(-2px);box-shadow:0 10px 22px rgba(140,67,206,.35)}
+
+/* ================= greeting ================= */
+#greeting{padding:150px 0 70px}
+.greet-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.greet-title{font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1.15}
+.wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{
+  0%,60%,100%{transform:rotate(0)}
+  6%{transform:rotate(14deg)}12%{transform:rotate(-8deg)}
+  18%{transform:rotate(14deg)}24%{transform:rotate(-4deg)}
+  30%{transform:rotate(10deg)}36%{transform:rotate(0)}
+}
+.greet-sub{color:var(--subtitle);font-size:19px;margin-top:18px;max-width:560px}
+.type-wrap{margin-top:10px;font-size:19px;font-weight:600;color:var(--button-hover);min-height:30px}
+.type-wrap .caret{display:inline-block;width:3px;height:21px;background:var(--button-hover);
+  vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+.social{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.social a{
+  width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:19px;transition:transform .3s var(--ease),box-shadow .3s;
+}
+.social a:hover{transform:translateY(-4px) scale(1.08);box-shadow:0 10px 18px rgba(0,0,0,.25)}
+.s-github{background:#333}
+.s-linkedin{background:#0e76a8}
+.s-gmail{background:#ea4335}
+.s-medium{background:#000}
+.s-phone{background:#0f9d58}
+.greet-cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.greet-art{display:flex;justify-content:center}
+.greet-art svg{width:min(520px,100%);height:auto}
+/* gentle float of illustration */
+.floaty{animation:floaty 5.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media(max-width:880px){.greet-grid{grid-template-columns:1fr}.greet-art{order:-1}}
+
+/* ================= what i do / skills ================= */
+#skills{background:var(--bg-alt);transition:background .4s}
+.skills-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center;margin-top:8px}
+.skill-icons{display:flex;flex-wrap:wrap;gap:26px;margin:28px 0 26px;font-size:42px;color:var(--subtitle)}
+.skill-icons i{transition:color .3s,transform .3s var(--ease)}
+.skill-icons i:hover{color:var(--button-hover);transform:translateY(-6px)}
+.skill-icons .lbl{display:block;font-size:11px;text-align:center;margin-top:6px;font-weight:600;letter-spacing:.02em}
+.skill-icons .ic{display:flex;flex-direction:column;align-items:center;width:74px}
+.skill-points{list-style:none}
+.skill-points li{
+  color:var(--subtitle);font-size:16.5px;margin-bottom:14px;padding-left:34px;position:relative;
+}
+.skill-points li::before{
+  content:"⚡";position:absolute;left:0;top:0;
+}
+@media(max-width:880px){.skills-grid{grid-template-columns:1fr}}
+
+/* ================= proficiency ================= */
+.prof-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}
+.prof-item{margin-top:30px}
+.prof-item .row{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:9px}
+.prof-item .row b{color:var(--subtitle);font-weight:600}
+.bar{height:8px;border-radius:6px;background:var(--band);overflow:hidden}
+.bar i{
+  display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--button),var(--button-hover));
+  transition:width 1.4s var(--ease);
+}
+@media(max-width:880px){.prof-grid{grid-template-columns:1fr}}
+
+/* ================= data -> ml -> serving pipeline ================= */
+#pipeline{overflow:hidden}
+.pipe-wrap{
+  display:grid;grid-template-columns:1.05fr 56px 1fr 56px 1fr;
+  gap:0;align-items:center;margin-top:52px;
+}
+.pipe-col-title{
+  font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--button-hover);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.pipe-col-title i{font-size:14px}
+
+/* ---- data layer stack ---- */
+.stack{position:relative;padding-left:30px}
+.stack::before{
+  content:"";position:absolute;left:9px;top:26px;bottom:26px;width:2px;
+  background:repeating-linear-gradient(180deg,var(--button-hover) 0 6px,transparent 6px 13px);
+  opacity:.45;
+}
+.stack .drop{
+  position:absolute;left:4px;top:26px;width:12px;height:12px;border-radius:50%;
+  background:var(--button-hover);box-shadow:0 0 14px var(--button-hover);
+  animation:dropFall 7.5s linear infinite;
+}
+@keyframes dropFall{
+  0%{top:24px;opacity:0}4%{opacity:1}
+  92%{top:calc(100% - 40px);opacity:1}100%{top:calc(100% - 34px);opacity:0}
+}
+.layer{
+  display:flex;gap:14px;align-items:center;
+  background:var(--card);border-radius:12px;padding:13px 16px;
+  box-shadow:var(--card-shadow);border:1.5px solid transparent;position:relative;
+  animation:layerOn 7.5s var(--ease) infinite;
+  transition:background .4s;
+}
+.layer + .layer{margin-top:13px}
+.layer:nth-child(2){animation-delay:0s}
+.layer:nth-child(3){animation-delay:1.5s}
+.layer:nth-child(4){animation-delay:3s}
+.layer:nth-child(5){animation-delay:4.5s}
+.layer:nth-child(6){animation-delay:6s}
+@keyframes layerOn{
+  0%,24%,100%{border-color:transparent;transform:translateX(0)}
+  6%,16%{border-color:var(--button-hover);transform:translateX(8px);box-shadow:0 10px 26px rgba(140,67,206,.28)}
+}
+.layer .lic{
+  flex:none;width:42px;height:42px;border-radius:10px;background:var(--band);
+  color:var(--button-hover);display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.layer b{font-size:14.5px;font-weight:700;display:block}
+.layer small{display:block;color:var(--subtitle);font-size:12px;line-height:1.45}
+
+/* ---- animated flow connectors ---- */
+.flow{position:relative;height:3px;margin:0 6px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,var(--button-hover) 0 7px,transparent 7px 15px);
+  opacity:.85;
+}
+.flow::before{ /* arrowhead */
+  content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);
+  border-left:9px solid var(--button-hover);border-top:6px solid transparent;border-bottom:6px solid transparent;
+}
+.flow i{
+  position:absolute;top:50%;margin-top:-5px;width:10px;height:10px;border-radius:50%;
+  background:var(--purple-bright);box-shadow:0 0 12px var(--purple-bright);
+  animation:flowDot 2.1s linear infinite;
+}
+.flow i:nth-child(2){animation-delay:.7s}
+.flow i:nth-child(3){animation-delay:1.4s}
+@keyframes flowDot{from{left:-6px;opacity:0}10%{opacity:1}90%{opacity:1}to{left:calc(100% - 4px);opacity:0}}
+
+/* ---- ML cooking card ---- */
+.ml-card{
+  background:var(--card);border-radius:14px;padding:26px;box-shadow:var(--card-shadow);
+  text-align:center;position:relative;transition:background .4s;
+}
+.ml-brain{
+  width:84px;height:84px;margin:0 auto;border-radius:50%;
+  background:linear-gradient(135deg,var(--button),var(--button-hover));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;
+  position:relative;z-index:1;
+}
+.ml-rings{position:relative;width:84px;margin:0 auto}
+.ml-rings span{
+  position:absolute;inset:0;border-radius:50%;border:2px solid var(--button-hover);
+  animation:ring 2.6s ease-out infinite;
+}
+.ml-rings span:nth-child(2){animation-delay:.9s}
+.ml-rings span:nth-child(3){animation-delay:1.8s}
+@keyframes ring{from{transform:scale(1);opacity:.75}to{transform:scale(2.05);opacity:0}}
+.ml-card h3{font-size:18.5px;font-weight:800;margin-top:20px}
+.ml-card .cap{color:var(--subtitle);font-size:13.5px;margin-top:6px}
+.train{margin-top:20px;text-align:left;background:var(--band);border-radius:10px;padding:14px 16px}
+.train .trow{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px}
+.train .trow b:last-child{color:var(--button-hover);font-variant-numeric:tabular-nums}
+.train .tbar{height:7px;border-radius:5px;background:var(--bg);overflow:hidden}
+.train .tbar i{
+  display:block;height:100%;border-radius:5px;width:10%;
+  background:linear-gradient(90deg,var(--button),var(--purple-bright));
+  animation:cook 4.5s var(--ease) infinite;
+}
+@keyframes cook{0%{width:6%}78%{width:97%}88%,100%{width:97%}}
+.train .metrics{display:flex;justify-content:space-between;margin-top:12px;font-size:11.5px;color:var(--subtitle);font-weight:600}
+.train .metrics b{color:var(--text);font-variant-numeric:tabular-nums}
+
+/* ---- serving cards ---- */
+.srv{
+  background:var(--card);border-radius:12px;padding:18px 20px;box-shadow:var(--card-shadow);
+  display:flex;gap:16px;align-items:center;position:relative;transition:background .4s;
+}
+.srv + .srv{margin-top:16px}
+.srv .sic{
+  flex:none;width:48px;height:48px;border-radius:12px;color:#fff;font-size:19px;
+  display:flex;align-items:center;justify-content:center;
+}
+.srv.cloud .sic{background:linear-gradient(135deg,#3f5efb,#6a8bff)}
+.srv.local .sic{background:linear-gradient(135deg,#0f9d58,#27c98a)}
+.srv b{font-size:15px;font-weight:800;display:block}
+.srv small{display:block;color:var(--subtitle);font-size:12px;line-height:1.5}
+.leds{position:absolute;top:14px;right:14px;display:flex;gap:5px}
+.leds i{width:6px;height:6px;border-radius:50%;background:#27c98a;animation:led 1.6s steps(1) infinite}
+.leds i:nth-child(2){animation-delay:.5s;background:#f4b400}
+.leds i:nth-child(3){animation-delay:1s;background:#ee5a6f}
+@keyframes led{0%,49%{opacity:1}50%,100%{opacity:.18}}
+.srv .ping{
+  position:absolute;left:30px;top:50%;width:48px;height:48px;margin:-24px 0 0 -6px;border-radius:14px;
+  border:2px solid currentColor;opacity:0;animation:ring 3s ease-out infinite;pointer-events:none;
+}
+.srv.cloud .ping{color:#3f5efb}
+.srv.local .ping{color:#27c98a;animation-delay:1.5s}
+.pipe-quote{
+  margin-top:46px;text-align:center;color:var(--subtitle);font-size:15.5px;
+}
+.pipe-quote b{color:var(--button-hover)}
+
+@media(max-width:1020px){
+  .pipe-wrap{grid-template-columns:1fr}
+  .flow{width:3px;height:56px;margin:18px auto;
+    background:repeating-linear-gradient(180deg,var(--button-hover) 0 7px,transparent 7px 15px)}
+  .flow::before{
+    right:auto;top:auto;left:50%;bottom:-7px;transform:translateX(-50%);
+    border-top:9px solid var(--button-hover);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:none;
+  }
+  .flow i{left:50%;margin:0 0 0 -5px;animation:flowDotV 1.8s linear infinite}
+  .flow i:nth-child(2){animation-delay:.6s}
+  .flow i:nth-child(3){animation-delay:1.2s}
+  @keyframes flowDotV{from{top:-6px;opacity:0}10%{opacity:1}90%{opacity:1}to{top:calc(100% - 4px);opacity:0}}
+}
+
+/* ================= education ================= */
+#education{background:var(--bg-alt)}
+.edu-card{
+  display:flex;gap:26px;margin-top:42px;padding:30px;background:var(--card);
+  border-radius:10px;box-shadow:var(--card-shadow);border-left:5px solid var(--button-hover);
+  transition:box-shadow .35s var(--ease),transform .35s var(--ease),background .4s;
+}
+.edu-card:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-4px)}
+.edu-logo{
+  flex:none;width:66px;height:66px;border-radius:50%;background:var(--band);
+  display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--button-hover);
+}
+.edu-card h3{font-size:21px;font-weight:700}
+.edu-card .sub{color:var(--button-hover);font-weight:600;font-size:14.5px;margin-top:3px}
+.edu-card .dur{color:var(--subtitle);font-size:13.5px;margin-top:3px}
+.edu-card p{color:var(--subtitle);font-size:15px;margin-top:10px}
+
+/* ================= experience ================= */
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:46px}
+.exp-card{
+  background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .4s;
+}
+.exp-card:hover{transform:translateY(-7px);box-shadow:var(--card-shadow-hover)}
+.exp-band{
+  height:108px;display:flex;align-items:flex-end;justify-content:center;position:relative;
+}
+.exp-band.b1{background:linear-gradient(135deg,#55198b,#8c43ce)}
+.exp-band.b2{background:linear-gradient(135deg,#1f3a93,#3f5efb)}
+.exp-band.b3{background:linear-gradient(135deg,#0f9d58,#27c98a)}
+.exp-band.b4{background:linear-gradient(135deg,#b53471,#ee5a6f)}
+.exp-band h3{color:#fff;font-size:20px;font-weight:700;margin-bottom:34px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.exp-logo{
+  position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);
+  width:54px;height:54px;border-radius:50%;background:#fff;color:#55198b;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+.exp-body{padding:42px 26px 28px;text-align:center}
+.exp-body .role{font-weight:700;font-size:17.5px}
+.exp-body .dur{color:var(--subtitle);font-size:13px;margin-top:4px}
+.exp-body p{color:var(--subtitle);font-size:14.5px;margin-top:14px;text-align:left}
+@media(max-width:880px){.exp-grid{grid-template-columns:1fr}}
+
+/* ================= projects ================= */
+#projects{background:var(--bg-alt)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:46px}
+.proj-card{
+  background:var(--card);border-radius:12px;padding:30px;box-shadow:var(--card-shadow);
+  display:flex;flex-direction:column;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .4s;
+}
+.proj-card:hover{transform:translateY(-7px);box-shadow:var(--card-shadow-hover)}
+.proj-card .ico{font-size:34px;color:var(--button-hover)}
+.proj-card h3{font-size:20px;font-weight:700;margin:16px 0 10px}
+.proj-card p{color:var(--subtitle);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{
+  font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:30px;
+  background:var(--band);color:var(--button-hover);
+}
+@media(max-width:880px){.proj-grid{grid-template-columns:1fr}}
+
+/* ================= achievements: flip-card credential badges ================= */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:46px}
+.flip{perspective:1200px;height:300px;cursor:pointer;outline-offset:4px}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .75s var(--ease);
+}
+.flip:hover .flip-inner,.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 22px;
+}
+/* ---- front: the badge ---- */
+.face.front{
+  background:var(--card);box-shadow:var(--card-shadow);
+  border:1px solid var(--border);transition:background .4s;
+}
+/* corner ribbon */
+.face.front::before{
+  content:"MAY 2026";position:absolute;top:18px;right:-34px;transform:rotate(45deg);
+  background:var(--ac,#8c43ce);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.12em;
+  padding:5px 38px;
+}
+/* shine sweep */
+.face.front::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-20deg);animation:shine 4.6s var(--ease) infinite;pointer-events:none;
+}
+[data-theme="dark"] .face.front::after{
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.10),transparent);
+}
+@keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
+/* seal: rotating dashed ring around issuer mark */
+.seal{position:relative;width:92px;height:92px;margin-bottom:18px}
+.seal .ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2.5px dashed var(--ac,#8c43ce);opacity:.85;
+  animation:sealSpin 14s linear infinite;
+}
+@keyframes sealSpin{to{transform:rotate(360deg)}}
+.seal .core{
+  position:absolute;inset:10px;border-radius:50%;
+  background:var(--ac,#8c43ce);color:#fff;font-size:26px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 -5px 12px rgba(0,0,0,.22);
+}
+.seal .star{
+  position:absolute;right:-3px;bottom:-3px;width:30px;height:30px;border-radius:50%;
+  background:#f4b400;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;
+  border:3px solid var(--card);box-shadow:0 3px 8px rgba(0,0,0,.25);
+}
+.face.front .issuer{
+  font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ac,#8c43ce);
+}
+.face.front h3{font-size:16.5px;font-weight:800;margin-top:8px;line-height:1.35}
+.face.front .hint{
+  margin-top:14px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--subtitle);display:flex;align-items:center;gap:7px;
+}
+.face.front .hint i{animation:hintSpin 2.6s var(--ease) infinite}
+@keyframes hintSpin{0%,60%,100%{transform:rotateY(0)}30%{transform:rotateY(180deg)}}
+/* ---- back: the details ---- */
+.face.back{
+  transform:rotateY(180deg);color:#fff;justify-content:space-between;
+  background:linear-gradient(150deg,var(--ac,#8c43ce),var(--ac2,#55198b));
+}
+.face.back::before{
+  content:"";position:absolute;inset:10px;border:1.5px dashed rgba(255,255,255,.4);
+  border-radius:11px;pointer-events:none;
+}
+.face.back h4{font-size:16px;font-weight:800;line-height:1.35;margin-top:6px}
+.face.back p{font-size:13px;line-height:1.6;opacity:.92;margin-top:10px;flex:1;display:flex;align-items:center}
+.face.back .cred{
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  background:rgba(0,0,0,.22);padding:6px 14px;border-radius:30px;margin-bottom:4px;
+}
+.face.back .verify{
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  background:#fff;color:#222;padding:8px 18px;border-radius:30px;margin-top:10px;
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.face.back .verify:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+@media(max-width:980px){.ach-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.ach-grid{grid-template-columns:1fr}}
+
+/* ================= blog ================= */
+#blog{background:var(--bg-alt)}
+.blog-box{
+  margin-top:42px;background:var(--card);border-radius:12px;padding:38px;
+  box-shadow:var(--card-shadow);display:flex;align-items:center;justify-content:space-between;
+  gap:26px;flex-wrap:wrap;transition:background .4s;
+}
+.blog-box h3{font-size:21px;font-weight:700}
+.blog-box p{color:var(--subtitle);margin-top:6px;max-width:560px}
+
+/* ================= contact ================= */
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.contact-line{font-size:18px;font-weight:600;margin-top:26px}
+.contact-line a{color:var(--button-hover)}
+.contact-line i{width:30px;color:var(--button-hover)}
+@media(max-width:880px){.contact-grid{grid-template-columns:1fr}}
+
+/* ================= footer ================= */
+footer{
+  text-align:center;padding:34px 20px;color:var(--subtitle);font-size:14px;
+  background:var(--bg-alt);transition:background .4s;
+}
+footer b{color:var(--button-hover)}
+
+/* ================= floating theme switch ================= */
+#floatTheme{
+  position:fixed;right:26px;bottom:26px;z-index:95;
+  width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--button);color:#fff;font-size:23px;
+  box-shadow:0 8px 22px rgba(85,25,139,.45);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s var(--ease),background .3s;
+}
+#floatTheme:hover{transform:scale(1.1) rotate(15deg);background:var(--button-hover)}
+
+/* scroll-top arrow */
+#topBtn{
+  position:fixed;right:26px;bottom:96px;z-index:95;width:46px;height:46px;border-radius:50%;
+  border:2px solid var(--button);background:var(--bg);color:var(--button-hover);cursor:pointer;
+  font-size:17px;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .35s var(--ease);
+}
+#topBtn.show{opacity:1;visibility:visible}
+#topBtn:hover{background:var(--button);color:#fff}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="logo">&lt; Sufyan <i>/</i>&gt;</div></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#">&lt; Sufyan <span>/</span>&gt;</a>
+    <button class="hamburger" id="hamb" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <div class="menu" id="menu">
+      <a href="#skills">Skills</a>
+      <a href="#pipeline">Data → ML</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Work Experiences</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#blog">Blogs</a>
+      <a href="#contact">Contact Me</a>
+      <button class="emoji-toggle" id="themeBtn" aria-label="Toggle dark mode">🌜</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ GREETING ============ -->
+<section id="greeting">
+  <div class="container greet-grid">
+    <div>
+      <h1 class="greet-title">Hi all, I'm Sufyan <span class="wave">👋</span></h1>
+      <p class="greet-sub">A passionate ML Engineer 🚀 from Lahore, building production-grade computer vision systems, LLM agents, and real-time data pipelines — from raw ingestion all the way to deployment and monitoring.</p>
+      <div class="type-wrap"><span id="typer"></span><span class="caret"></span></div>
+      <div class="social">
+        <a class="s-github" href="https://github.com/sufyanbinimran" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a class="s-linkedin" href="https://www.linkedin.com/in/sufyanbinimran" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a class="s-gmail" href="mailto:sufyanbinimran@gmail.com" aria-label="Gmail"><i class="fas fa-envelope"></i></a>
+        <a class="s-medium" href="https://medium.com/@sufyanbinimran" target="_blank" rel="noopener" aria-label="Medium"><i class="fab fa-medium-m"></i></a>
+        <a class="s-phone" href="tel:+923009780769" aria-label="Phone"><i class="fas fa-phone"></i></a>
+      </div>
+      <div class="greet-cta">
+        <a class="btn" href="#contact">CONTACT ME</a>
+        <a class="btn" href="https://www.linkedin.com/in/sufyanbinimran" target="_blank" rel="noopener">SEE MY RESUME</a>
+      </div>
+    </div>
+
+    <div class="greet-art">
+      <!-- developer-at-desk illustration -->
+      <svg class="floaty" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="260" cy="378" rx="210" ry="22" fill="#8c43ce" opacity=".12"/>
+        <!-- desk -->
+        <rect x="90" y="270" width="340" height="14" rx="7" fill="#55198b"/>
+        <rect x="116" y="284" width="14" height="92" rx="6" fill="#3d1263"/>
+        <rect x="390" y="284" width="14" height="92" rx="6" fill="#3d1263"/>
+        <!-- monitor -->
+        <rect x="150" y="138" width="220" height="132" rx="10" fill="#171c28"/>
+        <rect x="160" y="148" width="200" height="112" rx="6" fill="#1d2438"/>
+        <!-- code lines -->
+        <rect x="172" y="162" width="84" height="8" rx="4" fill="#8c43ce"/>
+        <rect x="172" y="178" width="130" height="8" rx="4" fill="#3f5efb" opacity=".85"/>
+        <rect x="186" y="194" width="104" height="8" rx="4" fill="#27c98a" opacity=".85"/>
+        <rect x="186" y="210" width="140" height="8" rx="4" fill="#7f8daa" opacity=".7"/>
+        <rect x="172" y="226" width="64" height="8" rx="4" fill="#ee5a6f" opacity=".85"/>
+        <rect x="252" y="240" width="8" height="10" rx="2" fill="#8c43ce">
+          <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="248" y="270" width="24" height="0" fill="#171c28"/>
+        <rect x="244" y="266" width="32" height="6" rx="3" fill="#0e1118"/>
+        <!-- laptop on right -->
+        <g transform="translate(352 218) rotate(-4)">
+          <rect x="0" y="0" width="96" height="58" rx="6" fill="#222b45"/>
+          <rect x="6" y="6" width="84" height="46" rx="4" fill="#2e3a5e"/>
+          <rect x="14" y="14" width="44" height="5" rx="2.5" fill="#8c43ce"/>
+          <rect x="14" y="24" width="62" height="5" rx="2.5" fill="#7f8daa" opacity=".7"/>
+          <rect x="14" y="34" width="36" height="5" rx="2.5" fill="#27c98a"/>
+        </g>
+        <!-- person -->
+        <g>
+          <!-- chair -->
+          <rect x="64" y="252" width="10" height="110" rx="5" fill="#3d1263"/>
+          <rect x="40" y="356" width="60" height="10" rx="5" fill="#3d1263"/>
+          <!-- body -->
+          <path d="M70 268 q4 -56 44 -58 q40 2 36 60 l-6 44 h-62 z" fill="#8c43ce"/>
+          <!-- head -->
+          <circle cx="116" cy="186" r="26" fill="#f2c79b"/>
+          <path d="M92 178 q4 -26 30 -22 q22 4 18 26 q-2 -14 -22 -14 q-20 0 -26 10z" fill="#171c28"/>
+          <!-- arm typing -->
+          <path d="M132 232 q34 16 44 38" stroke="#8c43ce" stroke-width="16" stroke-linecap="round" fill="none">
+            <animate attributeName="d" values="M132 232 q34 16 44 38;M132 234 q34 12 46 34;M132 232 q34 16 44 38" dur="1.2s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="180" cy="268" r="9" fill="#f2c79b"/>
+        </g>
+        <!-- floating nodes (pipeline) -->
+        <g stroke="#8c43ce" stroke-width="1.4" opacity=".55">
+          <line x1="404" y1="96" x2="448" y2="120"/><line x1="448" y1="120" x2="430" y2="166"/><line x1="404" y1="96" x2="430" y2="166"/>
+        </g>
+        <circle cx="404" cy="96" r="7" fill="#55198b">
+          <animate attributeName="cy" values="96;88;96" dur="3.4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="448" cy="120" r="5.5" fill="#8c43ce">
+          <animate attributeName="cy" values="120;128;120" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="430" cy="166" r="6" fill="#a855f7">
+          <animate attributeName="cy" values="166;158;166" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <g fill="#8c43ce" opacity=".5">
+          <circle cx="76" cy="110" r="4"><animate attributeName="cy" values="110;100;110" dur="4.4s" repeatCount="indefinite"/></circle>
+          <circle cx="46" cy="156" r="3"><animate attributeName="cy" values="156;164;156" dur="3.6s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT I DO ============ -->
+<section id="skills">
+  <div class="container">
+    <div class="skills-grid">
+      <div class="fade">
+        <!-- skills illustration: dashboards & flows -->
+        <svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="230" cy="330" rx="180" ry="18" fill="#8c43ce" opacity=".12"/>
+          <rect x="60" y="40" width="200" height="140" rx="12" fill="#1d2438"/>
+          <rect x="74" y="56" width="80" height="9" rx="4.5" fill="#8c43ce"/>
+          <polyline points="74,150 110,118 140,134 176,96 214,112 240,84" fill="none" stroke="#27c98a" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#3f5efb">
+            <rect x="74" y="78" width="10" height="60" rx="4" transform="translate(0 12)"><animate attributeName="height" values="60;40;60" dur="2.6s" repeatCount="indefinite"/></rect>
+          </g>
+          <rect x="200" y="140" width="200" height="150" rx="12" fill="#222b45"/>
+          <circle cx="262" cy="214" r="38" fill="none" stroke="#8c43ce" stroke-width="11" stroke-dasharray="170 70" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" from="0 262 214" to="360 262 214" dur="7s" repeatCount="indefinite"/>
+          </circle>
+          <rect x="316" y="178" width="68" height="9" rx="4.5" fill="#7f8daa"/>
+          <rect x="316" y="196" width="52" height="9" rx="4.5" fill="#7f8daa" opacity=".7"/>
+          <rect x="316" y="214" width="60" height="9" rx="4.5" fill="#7f8daa" opacity=".5"/>
+          <rect x="316" y="240" width="58" height="20" rx="10" fill="#55198b"/>
+          <!-- camera -->
+          <g transform="translate(60 226)">
+            <rect width="84" height="58" rx="10" fill="#55198b"/>
+            <circle cx="42" cy="29" r="17" fill="#171c28"/>
+            <circle cx="42" cy="29" r="9" fill="#8c43ce"><animate attributeName="r" values="9;6;9" dur="2s" repeatCount="indefinite"/></circle>
+            <rect x="64" y="8" width="12" height="8" rx="3" fill="#ee5a6f"/>
+          </g>
+          <!-- flow dots -->
+          <path id="flow" d="M150 286 C 200 320 280 320 330 296" fill="none" stroke="#8c43ce" stroke-width="1.6" stroke-dasharray="5 7" opacity=".6"/>
+          <circle r="5" fill="#27c98a"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+        </svg>
+      </div>
+      <div class="fade d1">
+        <h2 class="sec-title">What I do</h2>
+        <p class="sec-sub">ML ENGINEER WHO TAKES MODELS FROM NOTEBOOK TO PRODUCTION — AND KEEPS THEM RUNNING</p>
+        <div class="skill-icons">
+          <span class="ic"><i class="fab fa-python"></i><span class="lbl">Python</span></span>
+          <span class="ic"><i class="fas fa-brain"></i><span class="lbl">Deep Learning</span></span>
+          <span class="ic"><i class="fas fa-video"></i><span class="lbl">OpenCV</span></span>
+          <span class="ic"><i class="fas fa-robot"></i><span class="lbl">LLM Agents</span></span>
+          <span class="ic"><i class="fas fa-database"></i><span class="lbl">SQL</span></span>
+          <span class="ic"><i class="fas fa-stream"></i><span class="lbl">Kafka</span></span>
+          <span class="ic"><i class="fab fa-docker"></i><span class="lbl">Docker</span></span>
+          <span class="ic"><i class="fab fa-aws"></i><span class="lbl">AWS</span></span>
+          <span class="ic"><i class="fas fa-bolt"></i><span class="lbl">FastAPI</span></span>
+          <span class="ic"><i class="fab fa-git-alt"></i><span class="lbl">Git</span></span>
+        </div>
+        <ul class="skill-points">
+          <li>Build end-to-end <b>computer vision pipelines</b> — live camera ingestion, footfall tracking, demographics and movement analysis</li>
+          <li>Design <b>agentic LLM systems</b> with LangGraph, RAG on Pinecone, MCP tool use, and strict security evaluation</li>
+          <li>Engineer <b>real-time data platforms</b> with Kafka, Dagster, dbt and BigQuery — monitored end to end in Grafana</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFICIENCY ============ -->
+<section id="proficiency">
+  <div class="container prof-grid">
+    <div class="fade">
+      <h2 class="sec-title">Proficiency</h2>
+      <div class="prof-item">
+        <div class="row"><b>ML / Computer Vision</b><b>90%</b></div>
+        <div class="bar"><i data-w="90%"></i></div>
+      </div>
+      <div class="prof-item">
+        <div class="row"><b>Data Engineering &amp; Pipelines</b><b>85%</b></div>
+        <div class="bar"><i data-w="85%"></i></div>
+      </div>
+      <div class="prof-item">
+        <div class="row"><b>LLM Agents &amp; RAG Systems</b><b>85%</b></div>
+        <div class="bar"><i data-w="85%"></i></div>
+      </div>
+      <div class="prof-item">
+        <div class="row"><b>Backend &amp; Deployment</b><b>80%</b></div>
+        <div class="bar"><i data-w="80%"></i></div>
+      </div>
+    </div>
+    <div class="fade d1">
+      <!-- skill meter illustration -->
+      <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="210" cy="296" rx="160" ry="16" fill="#8c43ce" opacity=".12"/>
+        <circle cx="210" cy="150" r="104" fill="none" stroke="#222b45" stroke-width="20" opacity=".35"/>
+        <circle cx="210" cy="150" r="104" fill="none" stroke="#8c43ce" stroke-width="20" stroke-linecap="round"
+                stroke-dasharray="653" stroke-dashoffset="160" transform="rotate(-90 210 150)">
+          <animate attributeName="stroke-dashoffset" values="653;160" dur="2s" fill="freeze"/>
+        </circle>
+        <text x="210" y="144" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" fill="currentColor">2.5+</text>
+        <text x="210" y="172" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="14" fill="#7f8daa">YEARS SHIPPING</text>
+        <g fill="#27c98a"><circle cx="58" cy="84" r="5"><animate attributeName="cy" values="84;74;84" dur="3.8s" repeatCount="indefinite"/></circle></g>
+        <g fill="#3f5efb"><circle cx="362" cy="110" r="6"><animate attributeName="cy" values="110;122;110" dur="4.4s" repeatCount="indefinite"/></circle></g>
+        <g fill="#ee5a6f"><circle cx="340" cy="226" r="4"><animate attributeName="cy" values="226;216;226" dur="3.2s" repeatCount="indefinite"/></circle></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA -> ML -> SERVING PIPELINE ============ -->
+<section id="pipeline">
+  <div class="container">
+    <div class="fade">
+      <h2 class="sec-title">Data → ML → Production 🔁</h2>
+      <p class="sec-sub">GREAT MODELS ARE COOKED FROM GREAT DATA — THIS IS THE FULL RECIPE I WORK WITH EVERY DAY</p>
+    </div>
+
+    <div class="pipe-wrap fade d1">
+
+      <!-- column 1: the data platform -->
+      <div class="stack">
+        <span class="drop" aria-hidden="true"></span>
+        <div class="pipe-col-title"><i class="fas fa-database"></i> Data Layers</div>
+        <div class="layer">
+          <span class="lic"><i class="fas fa-right-to-bracket"></i></span>
+          <span><b>Ingestion</b><small>Kafka streams, APIs &amp; live camera feeds — raw events flow in</small></span>
+        </div>
+        <div class="layer">
+          <span class="lic"><i class="fas fa-arrows-rotate"></i></span>
+          <span><b>Transformation</b><small>dbt &amp; Python — clean, validate and enrich every record</small></span>
+        </div>
+        <div class="layer">
+          <span class="lic"><i class="fas fa-diagram-project"></i></span>
+          <span><b>Orchestration</b><small>Dagster &amp; Airflow — schedule, retry and automate it all</small></span>
+        </div>
+        <div class="layer">
+          <span class="lic"><i class="fas fa-warehouse"></i></span>
+          <span><b>Warehousing</b><small>BigQuery &amp; ClickHouse — modeled, queryable, trusted</small></span>
+        </div>
+        <div class="layer">
+          <span class="lic"><i class="fas fa-chart-line"></i></span>
+          <span><b>Dashboarding</b><small>Grafana — lag, throughput and quality, watched live</small></span>
+        </div>
+      </div>
+
+      <!-- flow 1 -->
+      <div class="flow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <!-- column 2: ML cooking -->
+      <div>
+        <div class="pipe-col-title"><i class="fas fa-fire"></i> ML Kitchen</div>
+        <div class="ml-card">
+          <div class="ml-rings"><span></span><span></span><span></span>
+            <div class="ml-brain"><i class="fas fa-brain"></i></div>
+          </div>
+          <h3>Models ready to cook 🍳</h3>
+          <p class="cap">Once the data is prepared and trusted, training is the easy part — clean features in, reliable models out.</p>
+          <div class="train" aria-hidden="true">
+            <div class="trow"><b>training run</b><b id="epochVal">epoch 01/20</b></div>
+            <div class="tbar"><i></i></div>
+            <div class="metrics">
+              <span>loss <b id="lossVal">0.94</b></span>
+              <span>accuracy <b id="accVal">81.0%</b></span>
+              <span>eval <b>21 scenarios ✓</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- flow 2 -->
+      <div class="flow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <!-- column 3: serving -->
+      <div>
+        <div class="pipe-col-title"><i class="fas fa-rocket"></i> Model Serving</div>
+        <div class="srv cloud">
+          <span class="ping"></span>
+          <span class="sic"><i class="fas fa-cloud"></i></span>
+          <span><b>Cloud Deployment</b><small>AWS · Docker · CI/CD pipelines — scalable, auto-monitored endpoints serving real traffic</small></span>
+          <span class="leds"><i></i><i></i><i></i></span>
+        </div>
+        <div class="srv local">
+          <span class="ping"></span>
+          <span class="sic"><i class="fas fa-server"></i></span>
+          <span><b>On-Prem / Local Servers</b><small>Secure pilots with SSO &amp; strict data isolation — when the data can't leave the building</small></span>
+          <span class="leds"><i></i><i></i><i></i></span>
+        </div>
+        <div class="srv" style="margin-top:16px">
+          <span class="sic" style="background:linear-gradient(135deg,#55198b,#a855f7)"><i class="fas fa-heart-pulse"></i></span>
+          <span><b>Monitoring &amp; Evaluation</b><small>Grafana dashboards, Langfuse LLM-as-a-judge scoring — deployed never means done</small></span>
+          <span class="leds"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="pipe-quote fade d2">No reliable data, no reliable models — <b>every layer on the left has to hold</b> before a single model earns its place in production. 🚀</p>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="container">
+    <div class="fade"><h2 class="sec-title">Education 🎓</h2></div>
+    <div class="edu-card fade d1">
+      <div class="edu-logo"><i class="fas fa-graduation-cap"></i></div>
+      <div>
+        <h3>FAST National University of Computer and Emerging Sciences</h3>
+        <div class="sub">Bachelor of Science in Computer Science</div>
+        <div class="dur">August 2021 — June 2025</div>
+        <p>Studied core computer science with a focus on applied mathematics, statistics, probability theory and linear algebra — the foundations behind the ML systems I build today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="container">
+    <div class="fade">
+      <h2 class="sec-title">Experiences 💼</h2>
+      <p class="sec-sub">~2.5 years across the data lifecycle — from trainee to leading ML engineering tasks.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card fade">
+        <div class="exp-band b1"><h3>Datum Labs</h3><div class="exp-logo">DL</div></div>
+        <div class="exp-body">
+          <div class="role">Associate ML Engineer</div>
+          <div class="dur">April 2026 — Present · Lahore, On-site</div>
+          <p>Leading ML engineering tasks focused on computer vision model support, data quality, and evaluation workflows — owning systems from raw video ingestion to monitored production deployment.</p>
+        </div>
+      </div>
+      <div class="exp-card fade d1">
+        <div class="exp-band b2"><h3>Datum Labs</h3><div class="exp-logo">DL</div></div>
+        <div class="exp-body">
+          <div class="role">Associate Data Engineer</div>
+          <div class="dur">September 2025 — April 2026 · Lahore, On-site</div>
+          <p>Built a high-frequency Kafka streaming pipeline with Grafana monitoring, and an automated competitor-intelligence platform on Dagster, dbt and BigQuery with LLM-as-a-judge validation via Langfuse.</p>
+        </div>
+      </div>
+      <div class="exp-card fade">
+        <div class="exp-band b3"><h3>Datum Labs</h3><div class="exp-logo">DL</div></div>
+        <div class="exp-body">
+          <div class="role">Trainee Data Engineer</div>
+          <div class="dur">July 2025 — August 2025 · Contract</div>
+          <p>Supported data pipeline development and preprocessing tasks as part of an onboarding contract engagement.</p>
+        </div>
+      </div>
+      <div class="exp-card fade d1">
+        <div class="exp-band b4"><h3>Prodigy InfoTech</h3><div class="exp-logo">PI</div></div>
+        <div class="exp-body">
+          <div class="role">AI Intern</div>
+          <div class="dur">June 2024 · Remote</div>
+          <p>Fine-tuned open-source models and implemented CNN and SVM models for image classification and text-based tasks using statistical modeling and pattern recognition.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIG PROJECTS ============ -->
+<section id="projects">
+  <div class="container">
+    <div class="fade">
+      <h2 class="sec-title">Big Projects</h2>
+      <p class="sec-sub">SOME SYSTEMS THAT I BUILT AND SHIPPED TO PRODUCTION</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card fade">
+        <i class="ico fas fa-video"></i>
+        <h3>Camera-Based Analytics System</h3>
+        <p>End-to-end computer vision pipeline ingesting live camera feeds for retail footfall tracking, demographics analysis and movement-pattern detection — real-time insights with no additional hardware.</p>
+        <div class="tags"><span>Python</span><span>OpenCV</span><span>ML Models</span><span>Streaming</span></div>
+      </div>
+      <div class="proj-card fade d1">
+        <i class="ico fas fa-robot"></i>
+        <h3>Payments Troubleshooter</h3>
+        <p>8-node LangGraph AI agent for payments Q&amp;A with branching workflows and agentic RAG on Pinecone. Strict per-account isolation validated by a 21-scenario security suite; deployed on-prem with SSO.</p>
+        <div class="tags"><span>LangGraph</span><span>Claude</span><span>Pinecone</span><span>FastAPI</span><span>Next.js</span><span>Docker</span></div>
+      </div>
+      <div class="proj-card fade">
+        <i class="ico fas fa-stream"></i>
+        <h3>Real-Time Streaming Pipeline</h3>
+        <p>High-frequency streaming pipeline on Apache Kafka — producers, consumers, partitioning and event flow — with Grafana dashboards tracking performance, lag and throughput in real time.</p>
+        <div class="tags"><span>Kafka</span><span>Grafana</span><span>Python</span><span>Docker</span></div>
+      </div>
+      <div class="proj-card fade d1">
+        <i class="ico fas fa-magnifying-glass-chart"></i>
+        <h3>Competitor Intelligence Platform</h3>
+        <p>Automated competitor intelligence for a law firm — large-scale scraping with Dagster orchestration and dbt on BigQuery, LLM extraction for structured insights, LLM-as-a-judge scoring via Langfuse.</p>
+        <div class="tags"><span>Dagster</span><span>dbt</span><span>BigQuery</span><span>Langfuse</span><span>LLMs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="achievements">
+  <div class="container">
+    <div class="fade">
+      <h2 class="sec-title">Achievements And Certifications 🏆</h2>
+      <p class="sec-sub">CERTIFICATIONS THAT BACK THE WORK — ALL EARNED MAY 2026</p>
+    </div>
+    <div class="ach-grid">
+
+      <div class="flip fade" style="--ac:#c0392b;--ac2:#7c1f12" tabindex="0" role="button" aria-label="Machine Learning in Production — flip for details">
+        <div class="flip-inner">
+          <div class="face front">
+            <div class="seal"><span class="ring"></span><span class="core"><i class="fas fa-industry"></i></span><span class="star"><i class="fas fa-check"></i></span></div>
+            <div class="issuer">DeepLearning.AI</div>
+            <h3>Machine Learning in Production</h3>
+            <div class="hint"><i class="fas fa-rotate"></i> Flip for details</div>
+          </div>
+          <div class="face back">
+            <h4>Machine Learning in Production</h4>
+            <p>Deploying, monitoring and maintaining ML systems in real-world production environments — the exact discipline behind my day-to-day work.</p>
+            <div><div class="cred">Issued May 2026</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip fade d1" style="--ac:#e8861a;--ac2:#9a5408" tabindex="0" role="button" aria-label="AWS Certified AI Practitioner Challenge — flip for details">
+        <div class="flip-inner">
+          <div class="face front">
+            <div class="seal"><span class="ring"></span><span class="core"><i class="fab fa-aws"></i></span><span class="star"><i class="fas fa-check"></i></span></div>
+            <div class="issuer">Amazon Web Services</div>
+            <h3>AWS Certified AI Practitioner Challenge</h3>
+            <div class="hint"><i class="fas fa-rotate"></i> Flip for details</div>
+          </div>
+          <div class="face back">
+            <h4>AWS Certified AI Practitioner Challenge</h4>
+            <p>AI and ML fundamentals on AWS — cloud services, infrastructure and responsible AI practices for production workloads.</p>
+            <div><div class="cred">Issued May 2026</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip fade d2" style="--ac:#1f9bd7;--ac2:#0d5e87" tabindex="0" role="button" aria-label="Snowflake Gen AI Foundation — flip for details">
+        <div class="flip-inner">
+          <div class="face front">
+            <div class="seal"><span class="ring"></span><span class="core"><i class="far fa-snowflake"></i></span><span class="star"><i class="fas fa-check"></i></span></div>
+            <div class="issuer">Snowflake</div>
+            <h3>Snowflake Partner Network Gen AI Foundation</h3>
+            <div class="hint"><i class="fas fa-rotate"></i> Flip for details</div>
+          </div>
+          <div class="face back">
+            <h4>Gen AI Foundation</h4>
+            <p>Generative AI foundations on the Snowflake data cloud — bringing LLM capability directly to governed enterprise data.</p>
+            <div><div class="cred">Issued May 2026</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip fade" style="--ac:#b3541e;--ac2:#171312" tabindex="0" role="button" aria-label="Introduction to Model Context Protocol — flip for details">
+        <div class="flip-inner">
+          <div class="face front">
+            <div class="seal"><span class="ring"></span><span class="core"><i class="fas fa-plug"></i></span><span class="star"><i class="fas fa-check"></i></span></div>
+            <div class="issuer">Anthropic</div>
+            <h3>Introduction to Model Context Protocol</h3>
+            <div class="hint"><i class="fas fa-rotate"></i> Flip for details</div>
+          </div>
+          <div class="face back">
+            <h4>Introduction to MCP</h4>
+            <p>Connecting AI models to external tools and data sources through the Model Context Protocol.</p>
+            <div><div class="cred">ID · v2yz3g2z8faa</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip fade d1" style="--ac:#b3541e;--ac2:#171312" tabindex="0" role="button" aria-label="Introduction to Agent Skills — flip for details">
+        <div class="flip-inner">
+          <div class="face front">
+            <div class="seal"><span class="ring"></span><span class="core"><i class="fas fa-wand-magic-sparkles"></i></span><span class="star"><i class="fas fa-check"></i></span></div>
+            <div class="issuer">Anthropic</div>
+            <h3>Introduction to Agent Skills</h3>
+            <div class="hint"><i class="fas fa-rotate"></i> Flip for details</div>
+          </div>
+          <div class="face back">
+            <h4>Introduction to Agent Skills</h4>
+            <p>Building and composing reusable agent skills for AI workflows — packaging expertise agents can pick up and use.</p>
+            <div><div class="cred">ID · 69ssvezddukt</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip fade d2" style="--ac:#b3541e;--ac2:#171312" tabindex="0" role="button" aria-label="Claude Code in Action — flip for details">
+        <div class="flip-inner">
+          <div class="face front">
+            <div class="seal"><span class="ring"></span><span class="core"><i class="fas fa-terminal"></i></span><span class="star"><i class="fas fa-check"></i></span></div>
+            <div class="issuer">Anthropic</div>
+            <h3>Claude Code in Action</h3>
+            <div class="hint"><i class="fas fa-rotate"></i> Flip for details</div>
+          </div>
+          <div class="face back">
+            <h4>Claude Code in Action</h4>
+            <p>Agentic coding workflows — delegating real development tasks to Claude Code from the command line.</p>
+            <div><div class="cred">ID · o2kb4icru5uv</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip fade d1" style="--ac:#b3541e;--ac2:#171312" tabindex="0" role="button" aria-label="Building with the Claude API — flip for details">
+        <div class="flip-inner">
+          <div class="face front">
+            <div class="seal"><span class="ring"></span><span class="core"><i class="fas fa-code"></i></span><span class="star"><i class="fas fa-check"></i></span></div>
+            <div class="issuer">Anthropic</div>
+            <h3>Building with the Claude API</h3>
+            <div class="hint"><i class="fas fa-rotate"></i> Flip for details</div>
+          </div>
+          <div class="face back">
+            <h4>Building with the Claude API</h4>
+            <p>Designing applications on the Claude API — tool use, streaming, and structured outputs in production apps.</p>
+            <div><div class="cred">ID · hvnq5jboqfnx</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section id="blog">
+  <div class="container">
+    <div class="fade">
+      <h2 class="sec-title">Blogs 📝</h2>
+      <p class="sec-sub">I LIKE WRITING ABOUT WHAT I BUILD</p>
+    </div>
+    <div class="blog-box fade d1">
+      <div>
+        <h3>Read my articles on Medium</h3>
+        <p>Notes from the field — ML engineering, data pipelines, and lessons from shipping AI systems to production.</p>
+      </div>
+      <a class="btn" href="https://medium.com/@sufyanbinimran" target="_blank" rel="noopener">VISIT MY MEDIUM <i class="fab fa-medium-m" style="margin-left:8px"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="fade">
+      <h2 class="sec-title">Reach Out to Me ☎️</h2>
+      <p class="sec-sub">DISCUSS A PROJECT OR JUST WANT TO SAY HI? MY INBOX IS OPEN FOR ALL.</p>
+      <div class="contact-line"><i class="fas fa-envelope"></i><a href="mailto:sufyanbinimran@gmail.com">sufyanbinimran@gmail.com</a></div>
+      <div class="contact-line"><i class="fas fa-phone"></i><a href="tel:+923009780769">+92 300 9780769</a></div>
+      <div class="contact-line"><i class="fas fa-location-dot"></i>&nbsp;Lahore, Pakistan</div>
+      <div class="social" style="margin-top:26px">
+        <a class="s-github" href="https://github.com/sufyanbinimran" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a class="s-linkedin" href="https://www.linkedin.com/in/sufyanbinimran" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a class="s-gmail" href="mailto:sufyanbinimran@gmail.com" aria-label="Gmail"><i class="fas fa-envelope"></i></a>
+        <a class="s-medium" href="https://medium.com/@sufyanbinimran" target="_blank" rel="noopener" aria-label="Medium"><i class="fab fa-medium-m"></i></a>
+      </div>
+    </div>
+    <div class="fade d1">
+      <!-- contact illustration -->
+      <svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="220" cy="312" rx="170" ry="16" fill="#8c43ce" opacity=".12"/>
+        <rect x="140" y="50" width="160" height="240" rx="22" fill="#1d2438"/>
+        <rect x="152" y="74" width="136" height="192" rx="12" fill="#222b45"/>
+        <circle cx="220" cy="62" r="4" fill="#55198b"/>
+        <circle cx="220" cy="128" r="34" fill="#8c43ce"/>
+        <path d="M198 178 q22 -18 44 0 v10 h-44z" fill="#8c43ce"/>
+        <circle cx="220" cy="120" r="13" fill="#f2c79b"/>
+        <rect x="170" y="206" width="100" height="9" rx="4.5" fill="#7f8daa" opacity=".7"/>
+        <rect x="182" y="224" width="76" height="9" rx="4.5" fill="#7f8daa" opacity=".5"/>
+        <rect x="180" y="244" width="80" height="20" rx="10" fill="#55198b"/>
+        <g>
+          <circle cx="340" cy="96" r="20" fill="#27c98a"/>
+          <path d="M332 96 l6 6 l11 -12" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="3.4s" repeatCount="indefinite"/>
+        </g>
+        <g>
+          <circle cx="96" cy="150" r="17" fill="#3f5efb"/>
+          <path d="M88 150 h16 M96 142 v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 9;0 0" dur="4s" repeatCount="indefinite"/>
+        </g>
+        <g>
+          <rect x="58" y="216" width="52" height="34" rx="8" fill="#ee5a6f"/>
+          <path d="M62 222 l22 14 l22 -14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="3.8s" repeatCount="indefinite"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with <b>❤️</b> by Muhammad Sufyan Malik &nbsp;·&nbsp; <span id="yr"></span> &nbsp;·&nbsp; Lahore, Pakistan
+</footer>
+
+<button id="topBtn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<button id="floatTheme" aria-label="Toggle dark mode">🌜</button>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* splash */
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('splash').classList.add('done'); }, reduce ? 0 : 700);
+  });
+  /* safety: hide splash even if some asset hangs */
+  setTimeout(function(){ document.getElementById('splash').classList.add('done'); }, 2500);
+
+  /* theme toggle (both buttons) */
+  var fBtn = document.getElementById('floatTheme'), nBtn = document.getElementById('themeBtn');
+  function setEmoji(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    fBtn.textContent = dark ? '☀️' : '🌜';
+    nBtn.textContent = dark ? '☀️' : '🌜';
+  }
+  function flip(){
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    setEmoji();
+  }
+  fBtn.addEventListener('click', flip);
+  nBtn.addEventListener('click', flip);
+  setEmoji();
+
+  /* headroom navbar + back-to-top */
+  var nav = document.getElementById('nav'), topBtn = document.getElementById('topBtn');
+  var lastY = 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    nav.classList.toggle('hidden', y > 90 && y > lastY);
+    topBtn.classList.toggle('show', y > 500);
+    lastY = y;
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
+
+  /* hamburger */
+  var hamb = document.getElementById('hamb'), menu = document.getElementById('menu');
+  hamb.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); });
+  });
+
+  /* typewriter */
+  var roles = ['Computer Vision Pipelines 🎥','LLM Agents & RAG Systems 🤖','Real-Time Data Streaming ⚡','Production ML, Monitored 📈'];
+  var typer = document.getElementById('typer');
+  if(reduce){ typer.textContent = roles[0]; }
+  else{
+    var ri = 0, ci = 0, del = false;
+    (function tick(){
+      var word = roles[ri];
+      typer.textContent = word.slice(0, ci);
+      if(!del && ci < word.length){ ci++; setTimeout(tick, 65); }
+      else if(!del){ del = true; setTimeout(tick, 1700); }
+      else if(ci > 0){ ci--; setTimeout(tick, 32); }
+      else{ del = false; ri = (ri+1) % roles.length; setTimeout(tick, 350); }
+    })();
+  }
+
+  /* reveals */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        /* animate proficiency bars inside */
+        e.target.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.dataset.w; });
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+  /* bars not inside .fade (the prof section root is .fade, ok) */
+  document.querySelectorAll('#proficiency .bar i').forEach(function(b){
+    new IntersectionObserver(function(es,obs){
+      es.forEach(function(e){ if(e.isIntersecting){ b.style.width = b.dataset.w; obs.disconnect(); } });
+    },{threshold:.4}).observe(b);
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* flip cards: tap to flip (touch) + keyboard support */
+  document.querySelectorAll('.flip').forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); card.classList.toggle('flipped'); }
+    });
+  });
+
+  /* training metrics loop — synced to the 4.5s cook bar */
+  var epochEl = document.getElementById('epochVal'),
+      lossEl  = document.getElementById('lossVal'),
+      accEl   = document.getElementById('accVal');
+  if(epochEl && !reduce){
+    var cookStart = performance.now();
+    (function cookTick(){
+      var t = ((performance.now() - cookStart) % 4500) / 4500;     /* 0..1 each run */
+      var p = Math.min(t / .78, 1);                                 /* matches 78% fill keyframe */
+      var ep = Math.max(1, Math.round(p * 20));
+      epochEl.textContent = 'epoch ' + (ep < 10 ? '0' + ep : ep) + '/20';
+      lossEl.textContent  = (0.94 - p * 0.86).toFixed(2);
+      accEl.textContent   = (81 + p * 15.4).toFixed(1) + '%';
+      requestAnimationFrame(cookTick);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
